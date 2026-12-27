@@ -103,3 +103,23 @@ ok(byID.get('GG-H144-01').events.some(e=>e[0]===2025&&e[1]==='Completed'&&e[4]==
 ok(!byID.get('GG-H144-01').events.some(e=>e[0]===2026&&e[1]==='Completed'&&e[4]==='milestone'));
 ok(reviews.get('GG-106').countries.includes('Nicaragua'));
 console.log('Verified',refs.size,'reviewed packages,',d.replacements.length-1,'component links and updated delivery evidence.');
+
+same(new Set(d.corridors.map(c=>c.code)).size,d.corridors.length);
+ok.deepEqual(d.updates.slice(-30).map(r=>r[1]),Array.from({length:30},(_,i)=>40+i));
+for(const [id,r] of reviews){
+ const c=profiles.get(a.find(p=>profiles.get(p.c[0]).code===id).c[0]);
+ ok.deepEqual(new Set(r.countries_with_works.split('; ')),new Set(c.countryList),id);
+}
+for(const p of a){
+ ok(p.revisions.every(n=>n>=54&&n<=65),p.id);
+ if(p.addedProject)ok(p.revisions.some(n=>n>=58&&n<=60)&&!p.euOnly,p.id);
+ if(p.cuts)ok(p.cuts.every(n=>n>1),p.id);
+}
+const stations=d.review69[1].slice(1);
+same(new Set(stations.map(x=>x[0])).size,stations.length);
+for(const [id,,,,,lon,lat] of stations){
+ const row=byID.get(id);
+ ok(row.revisions.includes(61)&&row.country==='India'&&row.xy.length===1,id);
+ ok(Math.abs(row.xy[0][0]-Number(lon))<.00002&&Math.abs(row.xy[0][1]-Number(lat))<.00002,id);
+}
+console.log('Verified country lists, 30 checkpoints and',stations.length,'station source coordinates.');
