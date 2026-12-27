@@ -111,6 +111,11 @@ function expandPoints(members){
  });
  return {centre,r,points}
 }
+// The reset control floats in the map corner, outside the Leaflet pane.
+function resetCorner(){
+ const button=$('resetMap').getBoundingClientRect(),canvas=$('map').getBoundingClientRect();
+ return {left:button.left-canvas.left,top:button.top-canvas.top};
+}
 function mapFrame(){
  const m=map.getSize(),phone=mobile();
  return {left:6,top:phone?74:77,right:m.x-(phone?6:$('panel').offsetWidth+26),
@@ -119,6 +124,8 @@ function mapFrame(){
 function keepFanInView(fan){
  if(!fan)return;
  const {centre:pt,r}=fan,rect=mapFrame(),pad=r+32;
+ const corner=resetCorner();
+ if(pt.x+pad>corner.left)rect.bottom=Math.min(rect.bottom,corner.top-6);
  function delta(value,lo,hi){
   const margin=Math.min(pad,(hi-lo)/2);
   return value-Math.max(lo+margin,Math.min(value,hi-margin))
@@ -462,6 +469,12 @@ function fit(coords,maxZoom=8){
  const right=mobile()?20:$('panel').offsetWidth+41;
  const anim=motion()&&!boot&&map.getSize().x>0;
  const opt={reset:boot,animate:anim,duration:.52,paddingTopLeft:[mobile()?26:43,Math.max(mobile()?84:46,s.route?$('status').offsetHeight+44:0)],paddingBottomRight:[right,mobile()?(Math.max($('pocket').offsetHeight,$('groupStrip').offsetHeight)+126):129],maxZoom};
+ // Leave space for the reset control on close-up fits.
+ if(maxZoom>5){
+  const clearance=mobile()?216:176;
+  const room=Math.max(0,map.getSize().y-opt.paddingTopLeft[1]-84);
+  opt.paddingBottomRight[1]=Math.min(room,Math.max(clearance,opt.paddingBottomRight[1]));
+ }
  if(anim){map.stop();map.flyToBounds(coords.map(ll),opt)}else map.fitBounds(coords.map(ll),opt)
 }
 function fitInitial(pos){
@@ -556,6 +569,8 @@ function drawLabels(taken,size,z){
  const places=uniq(shown.filter(p=>p.xy.length===1&&p.loc&&geo.cities[p.loc]&&geo.cities[p.loc][0]===p.xy[0][0]&&geo.cities[p.loc][1]===p.xy[0][1]).map(p=>p.loc)), {right,bottom}=mapFrame(),phone=mobile();
  const boxes=taken.map(({pt:p,diam:d})=>[p.x-d/2-2,p.y-d/2-2,p.x+d/2+2,p.y+d/2+2]);
  boxes.push([0,0,$('status').offsetWidth+65,Math.max(80,$('status').offsetHeight+20)]);
+ const corner=resetCorner();
+ boxes.push([corner.left-6,corner.top-6,right,bottom]);
  if(phone)boxes.push([right-87,0,right,58]);
  const high=z>=5.1||!!s.route;
  const priority=keyCities;
