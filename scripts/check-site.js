@@ -105,7 +105,7 @@ ok(reviews.get('GG-106').countries.includes('Nicaragua'));
 console.log('Verified',refs.size,'reviewed packages,',d.replacements.length-1,'component links and updated delivery evidence.');
 
 same(new Set(d.corridors.map(c=>c.code)).size,d.corridors.length);
-ok.deepEqual(d.updates.slice(-30).map(r=>r[1]),Array.from({length:30},(_,i)=>40+i));
+ok.deepEqual(d.updates.slice(-40).map(r=>r[1]),Array.from({length:40},(_,i)=>40+i));
 for(const [id,r] of reviews){
  const c=profiles.get(a.find(p=>profiles.get(p.c[0]).code===id).c[0]);
  ok.deepEqual(new Set(r.countries_with_works.split('; ')),new Set(c.countryList),id);
@@ -122,4 +122,19 @@ for(const [id,,,,,lon,lat] of stations){
  ok(row.revisions.includes(61)&&row.country==='India'&&row.xy.length===1,id);
  ok(Math.abs(row.xy[0][0]-Number(lon))<.00002&&Math.abs(row.xy[0][1]-Number(lat))<.00002,id);
 }
-console.log('Verified country lists, 30 checkpoints and',stations.length,'station source coordinates.');
+console.log('Verified country lists, 40 checkpoints and',stations.length,'station source coordinates.');
+same(d.review.filter(v=>v.source_group==='Council flagship').length,256);
+same(d.review.filter(v=>v.identifier_review).length,4);
+same(d.lobito.length,10);
+same(d.lobito.filter(r=>byID.get(r[0]).xy.length).length,8);
+same(d.screen79.single.length,170);
+same(d.screen79.gaps.length,164);
+same(d.ledger.length,293);
+ok.deepEqual(new Set(d.transactions.map(v=>v.statement_id)),new Set(d.ledger.map(v=>v.statement_id)));
+same(new Set(d.transactions.map(v=>v.event_id)).size,d.transactions.length);
+ok(d.transactions.filter(v=>v.event_type==='Payment').every(v=>v.payment_date&&v.payment_amount&&v.source_urls&&!v.signed_amount));
+ok(d.transactions.every(v=>!v.payment_amount||v.event_type==='Payment'));
+same(core.filter(p=>p.since69).length,81);
+same(core.filter(p=>p.edition79.includes(76)).length,111);
+ok(d.towns.length>14000 && d.tradeRoads.length>500);
+console.log('Verified initiative register, location review, Lobito membership, screening and financial links.',d.towns.length,'context places.');
