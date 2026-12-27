@@ -4,20 +4,27 @@
 
 Independent research map by Hugh Lamarque. The 27 December 2026 edition covers physical infrastructure identified in official Global Gateway sources. It builds on the interface of [African Trade Corridors](https://lamarque-mapping.github.io/Transport-Corridors/) and has its own data and release history.
 
-| Coverage | Records |
-| --- | ---: |
-| Screened initiatives | 366 |
-| Included projects | 297 |
-| Of which outside the Council’s 2026 list | 110 |
-| Component investments | 477 |
-| Investments with a geographic reference | 363 |
-| Investments retained without geometry | 114 |
+| Scope | Projects | Located projects | Works | Located works |
+| --- | ---: | ---: | ---: | ---: |
+| Council 2026 list | 189 | 149 | 1,971 | 1,652 |
+| Other documented Global Gateway projects | 132 | 105 | 321 | 268 |
+| **Global Gateway (default)** | **321** | **254** | **2,292** | **1,920** |
+| Other EU support | 5 | 4 | 9 | 6 |
+| Both layers | 326 | 258 | 2,301 | 1,926 |
 
-Use **All lists → Beyond 2026 list** to isolate the additional projects. Select **Map by → Location quality** to inspect unplaced investments. **Dataset** exports the current selection as CSV. **Sources & method** includes the screening register. Each project profile links to the evidence.
+The original screen covered all 256 entries in the Council’s consolidated 2026 annex. The 67 exclusions remain accessible in **Sources & method**. The Commission also uses “flagship” in some country profiles, so **Beyond 2026 list** refers specifically to the Council annex.
+
+[Other EU support](https://lamarque-mapping.github.io/EU-Global-Gateway/#scope=EU+support+%C2%B7+GG+unconfirmed) retains associated investments with documented EU finance or backing whose Global Gateway status is uncertain. This is a small comparison layer. Use [Both layers](https://lamarque-mapping.github.io/EU-Global-Gateway/#scope=Both) to see them outlined in amber alongside Global Gateway projects.
+
+Use **Country profiles** to compare project and work counts and select a bar to see the records. **Map by** includes location quality, project list and financing evidence. **Analysis** can count distinct projects per participant. **Dataset** exports the current selection as CSV. At closer zoom levels the Regions switch shows simplified Natural Earth first-order administrative boundaries.
+
+## Why the totals changed
+
+The earlier edition had 363 mapped works. This edition replaces many aggregate entries with operator records and documented components. [The Gambia energy programme](https://lamarque-mapping.github.io/EU-Global-Gateway/#profile=126) includes 915 school and clinic installation IDs, of which 786 have a map reference. [WiFi4WB](https://lamarque-mapping.github.io/EU-Global-Gateway/#profile=160) includes 424 public locations, of which 399 have a map reference. Together they account for 1,185 of 1,920 mapped records. Some share coordinates. A site count does not measure capital spending. The most useful unit for comparison across programmes is often the project.
 
 ## Reading the evidence
 
-This is a research snapshot, with uneven coverage. Inclusion requires official Global Gateway evidence and an identifiable physical asset or upgrade. Listing does not establish a funding amount or the start of construction. Individual works may predate programme designation. The timeline separates reported milestones, listings and review observations in the record details. Missing dates and amounts indicate gaps in the evidence.
+This is a research snapshot, with uneven coverage. Inclusion in the default layer requires official Global Gateway evidence and an identifiable physical asset or upgrade. Listing does not establish a funding amount or the start of construction. Individual works may predate programme designation. The timeline separates reported milestones, listings and review observations in the record details. Missing dates and amounts indicate gaps in the evidence.
 
 Locations range from site references to municipal seats and schematic route endpoints. Consult the location basis before using the coordinates. Project-wide finance may cover several assets. Avoid adding overlapping project costs, loans, grants, guarantees and contract figures. Participant bars count investments and can overlap.
 
