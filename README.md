@@ -6,11 +6,11 @@ Independent research map by Hugh Lamarque. The 27 December 2026 edition covers p
 
 | Scope | Projects | Located projects | Works | Located works |
 | --- | ---: | ---: | ---: | ---: |
-| Council 2026 list | 189 | 159 | 2,021 | 1,845 |
-| Other documented Global Gateway projects | 140 | 117 | 376 | 332 |
-| **Global Gateway (default)** | **329** | **276** | **2,397** | **2,177** |
+| Council 2026 list | 189 | 161 | 2,054 | 1,906 |
+| Other documented Global Gateway projects | 148 | 130 | 417 | 374 |
+| **Global Gateway (default)** | **337** | **291** | **2,471** | **2,280** |
 | Other EU support | 5 | 4 | 9 | 6 |
-| Both layers | 334 | 280 | 2,406 | 2,183 |
+| Both layers | 342 | 295 | 2,480 | 2,286 |
 
 The original screen covered all 256 entries in the Council’s consolidated 2026 annex. The 67 exclusions remain accessible in **Sources & method**. The Commission also uses “flagship” in some country profiles, so **Beyond 2026 list** refers specifically to the Council annex.
 
@@ -23,26 +23,27 @@ The original screen covered all 256 entries in the Council’s consolidated 2026
 - Select any of the 18 infrastructure types at the top of **Map filters**. Choose another icon to switch, or select the same one again to show all types. Counts reflect the other filters in effect. The **All infrastructure types** menu also appears above the timeline on a phone. The × beside the selected type removes just that filter.
 - **Colour by** changes how the results are drawn. **Coverage** selects the project list, including the optional layer of wider EU support.
 - **Clear filters & reset map** in the lower-right corner of the map returns to the Global Gateway world view, clears selections and restores the 2021–2026 timeline. On small screens the same button reads **Reset map**.
-- **Country profiles** compares projects and works. Select a bar to see its records. **Analysis** follows your map selection and lets you count distinct projects per participant. **Data** exports the current selection as CSV.
+- **Country profiles** lets you [compare up to three countries](https://lamarque-mapping.github.io/EU-Global-Gateway/#compare=Angola%7CDR+Congo%7CZambia&filtered=0). Select a figure to see its records. Combined figures count each cross-border work once. **Analysis** follows your map selection and lets you count distinct projects per participant. **Data** exports the current selection as a Works CSV, a Projects CSV or a GeoJSON of mapped works. Search within the results to narrow the export.
+- **Delivery** distinguishes a dated opening or completion from a work known to be complete by a year. A report, grant closure or flagship listing does not establish a delivery date.
 - Under **Map layers**, regional borders show simplified Natural Earth first-order administrative boundaries when zoomed in. Base transport networks are references.
 - The top-right **Contact** button opens a draft addressed to [Hugh Lamarque](mailto:hugh.lamarque@gmail.com?subject=EU%20Global%20Gateway%20Atlas). A project name or a shared map link helps identify the record.
 
 ## Changes on 27 December 2026
 
-The previous default layer contained 321 projects and 2,292 works with 1,920 mapped. [Previous edition](https://github.com/Lamarque-Mapping/EU-Global-Gateway/tree/f32b483961f42359adfcb4a1c9edbe54224c81b5)
+The [stage 31 edition](https://github.com/Lamarque-Mapping/EU-Global-Gateway/tree/3a72937b5abc506b3417f967e65e6241dff5a898) contained 329 Global Gateway projects and 2,397 works, of which 2,177 had a map reference.
 
-24. Switch between works and distinct parent projects. Each map group and infrastructure type counts a project once.
-25. Carry a selection between map, project profiles, country comparisons and data. Reset restores the worldwide Global Gateway view.
-26. Filter independently by site, area, route or unresolved location. Short dashes mark schematic connections.
-27. Separate dated actions, status reports, listings and research reviews. Only recorded milestones are dated actions.
-28. Added location references to 158 previously unplaced works, giving 13 projects their first mapped work.
-29. Added 8 projects beyond the 2026 Council list. Replaced 31 aggregate works with named components and expanded the Trans-Caspian record. 136 additions and 31 removals give a net increase of 105 works.
-30. Separated programme evidence from work-specific finance and indexed 296 reported financial statements across both layers. Financing remains unconfirmed for 130 Global Gateway works.
-31. 2,177 of 2,397 Global Gateway works have location references. 53 projects have no mapped work and 40 have partial coverage. 220 works remain unplaced. The separate layer retains nine other EU-backed works.
+32. Apply year and evidence filters to CSV histories. Export individual works or distinct projects and rank country charts by the selected unit.
+33. Separate dated openings and completions from reported status. Show whether all, some or none of the recorded works are reported complete. Add verified dates and distinguish grant closure from delivery.
+34. Compare up to three countries or territories. Inspect the records behind each figure and share the comparison with distinct combined totals.
+35. Added 41 references for previously unplaced works, giving 7 projects their first map reference. Country profiles list unresolved works and Projects separates complete, partial and missing map coverage.
+36. Revised 24 location records. Shared points list their works. The map identifies design locations, area references and schematic routes.
+37. Added 8 projects beyond the 2026 Council list. Replaced 7 aggregates with documented components. The 81 new or replacement works give a net increase of 74.
+38. Reviewed financing and contract evidence. References to the same instrument share an identifier in the new register. 108 Global Gateway works still lack confirmed financing. The contractor rankings now show coverage.
+39. Added filtered GeoJSON, replacement IDs and decisions on 14 project candidates. 2,280 of 2,471 Global Gateway works have map references across 291 of 337 projects. 191 works remain unplaced. The separate layer has nine other EU-backed works.
 
-The [Gambia energy programme](https://lamarque-mapping.github.io/EU-Global-Gateway/#profile=126) has 915 installation IDs, 835 with a location reference. [WiFi4WB](https://lamarque-mapping.github.io/EU-Global-Gateway/#profile=160) has 424 public locations, 423 with a map reference. These programmes account for 1,258 of the 2,177 mapped Global Gateway works. Several installations can share coordinates. Use Projects for comparisons that give each programme equal weight.
+Under **Sources & method**, open the release notes to download the change log, decisions on project candidates and the table linking old works to their replacements. Each old link opens the first component of a subdivided record.
 
-See **Sources & method** for the downloadable change log, screening register and financial statements.
+The [Gambian energy programme](https://lamarque-mapping.github.io/EU-Global-Gateway/#profile=126) has 915 installation IDs with 851 location references. [WiFi4WB](https://lamarque-mapping.github.io/EU-Global-Gateway/#profile=160) has 424 works with 423 location references. Together these two programmes account for 1,274 of the 2,280 mapped works. Use Projects to compare portfolios where levels of detail differ.
 
 ## Reading the evidence
 
@@ -57,5 +58,7 @@ Serve the dist folder with a static HTTP server. For local review, run `python3 
 ## Sources and credits
 
 The source register covers the [Council annex](https://data.consilium.europa.eu/doc/document/ST-16415-2025-INIT/en/pdf), the [Commission directory](https://international-partnerships.ec.europa.eu/policies/global-gateway/global-gateway-projects_en), earlier lists and project, delegation and lender records. Source material remains subject to each provider’s terms.
+
+The Line 2 design locations are adapted from Empresa Metro de Bogotá’s [station polygons](https://datosabiertos.bogota.gov.co/dataset/estaciones-segunda-linea-metro-bogota) and [alignment](https://datosabiertos.bogota.gov.co/dataset/trazado-segunda-linea-metro-bogota), published by Datos Abiertos Bogotá under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 [Underlying world data](https://www.naturalearthdata.com/) from Natural Earth are public domain. The base networks are simplified reference features. Location data include [GeoNames](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adapted for this map. Additional references include [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) via Mapcarta and the Juru Western Chui survey (CC BY 4.0). The map expresses no position on boundaries. Leaflet and the renamed Source Sans font are distributed with their original licence notices in dist/vendor.

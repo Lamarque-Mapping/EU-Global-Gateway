@@ -81,3 +81,25 @@ for(const file of ['app.js','style.css','data/investments.json','data/reference.
 }
 console.log('Verified profiles, location tiers, timeline evidence, financial register and release totals.');
 
+
+// Shared contracts, work replacements and changes to date evidence.
+const refs = new Map(d.instruments.slice(1).map(row=>[row[0],row]));
+same(refs.size,d.instruments.length-1);
+for(const [id,rec] of refs) {
+ const ids = new Set(rec[2].split(' | '));
+ ok(/^https?:/.test(rec.at(-1)),id);
+ ok.deepEqual(new Set(a.filter(p=>[p.buildReference,...(p.financeReference||'').split(' | ')].includes(id)).map(p=>p.id)),ids,id);
+}
+const byID=new Map(a.map(r=>[r.id,r]));
+for(const p of a) {
+ for(const id of [p.buildReference,...(p.financeReference||'').split(' | ')].filter(Boolean))ok(refs.has(id),p.id);
+ ok(p.events.every((e,i)=>!i||e[0]>=p.events[i-1][0]),p.id);
+ if(p.build.length)ok(['Programme','Works'].includes(p.buildScope),p.id);
+}
+for (const [parent,oldID,,newID] of d.replacements.slice(1)) {
+ for(const key of [oldID,newID]) same(profiles.get(byID.get(key).c[0]).code,parent,key);
+}
+ok(byID.get('GG-H144-01').events.some(e=>e[0]===2025&&e[1]==='Completed'&&e[4]==='milestone'));
+ok(!byID.get('GG-H144-01').events.some(e=>e[0]===2026&&e[1]==='Completed'&&e[4]==='milestone'));
+ok(reviews.get('GG-106').countries.includes('Nicaragua'));
+console.log('Verified',refs.size,'reviewed packages,',d.replacements.length-1,'component links and updated delivery evidence.');
