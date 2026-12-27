@@ -796,3 +796,56 @@ select{appearance:none;min-width:0;background:#fff url("data:image/svg+xml,%3Csv
  #stage.historical~#resetMap{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
  #stage.open~#resetMap{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 }
+
+/* Lead the default map with the interactive type legend. */
+#panel .byType .typeGrid .shares{margin:9px 0 5px}
+#panel .byType .typeGrid .keys{
+ margin:0 -5px;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 8px;
+}
+#panel .byType .typeGrid .keys .key{
+ padding:3px 5px;gap:6px;min-height:clamp(28px,calc(4.4vh - 4.5px),39px);
+ font-weight:500;line-height:1.15;
+}
+#panel .byType .typeGrid .key span{font-size:14px}
+#panel .byType .typeGrid .key small{font-size:13.5px;font-weight:600;color:#46655c}
+#panel .byType .typeGrid .key[aria-pressed=true]{
+ background:#e2f0eb;box-shadow:inset 0 0 0 1px #8fb7a9;font-weight:680;
+}
+#panel .byType .typeGrid .key[aria-pressed=true] small{color:#174f43}
+#panel .byType .typeGrid .key:hover{background:#edf5f2;box-shadow:inset 0 0 0 1px #a5c9bf}
+#panel .byType .totals{margin-top:7px;padding-top:7px}
+#panel .byType .locationSum{margin:0 0 10px}
+@media(min-width:761px){
+ #panel .byType .typePicker select{min-height:39px}
+ #panel .byType .typePicker button{min-height:39px}
+ #panel .byType>.inline,#panel .byType>.field{margin-top:6px}
+ #panel .byType>.field select,#panel .byType>.inline select,#panel .byType .colourOptions select{
+  font-size:13px;min-height:33px;padding-block:4px;
+ }
+ #panel .byType .colourOptions{margin-top:6px;border:0;padding:0}
+}
+@media(min-width:761px) and (max-height:819px){
+ #panel .byType .typePicker select,#panel .byType .typePicker button{min-height:35px}
+ #panel .byType .typeGrid .shares{margin:7px 0 4px}
+ #panel .byType>.inline,#panel .byType>.field,#panel .byType .colourOptions{margin-top:5px}
+ #panel .byType>.field select,#panel .byType>.inline select,#panel .byType .colourOptions select{
+  min-height:30px;padding-block:3px;
+ }
+ #panel .byType .totals{margin-top:5px;padding-top:4px}
+ #panel .byType .totals .total b{font-size:22px}
+ #panel .byType .locationSum{margin-bottom:7px}
+ #panel .mapFoot{padding-block:8px}
+}
+@media(min-width:761px) and (max-height:700px){
+ #panel .byType .typeGrid .keys .key{min-height:27px;padding-block:2px}
+ #panel .controlHead{padding-block:7px 6px}
+}
+@media(max-width:760px){
+ #panel .byType .typeGrid .keys .key{min-height:40px}
+}
+@media(min-width:761px) and (max-width:1015px),(max-width:364px){
+ #panel .byType .typeGrid .keys .key{gap:4px;padding-inline:3px}
+ #panel .byType .typeGrid .key span,#panel .byType .typeGrid .key small{font-size:13px}
+ #panel .byType .typeGrid .keys{column-gap:5px}
+}
+

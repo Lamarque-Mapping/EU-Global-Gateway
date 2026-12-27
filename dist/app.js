@@ -1077,7 +1077,7 @@ function panelActions(c){
   const tools='<div class="section layers"><h3>Map layers</h3>'+
     '<div class="layerOptions">'+[['labels','Place names'],['borders','Regional borders'],['base','Transport network']].map(([key,title])=>
     '<label class="check"><input type="checkbox" data-field="'+key+'" '+(s[key]?'checked':'')+'>'+title+'</label>').join('')+'</div>'+
-    '<p class="hint">Zoom in to see regional borders and reference networks. These layers are for orientation.</p>'+
+    '<p class="hint">Map numbers count works at one or more locations. Zoom in to see regional borders and reference networks.</p>'+
     '<div class="profile-access browse"><button class="link" data-act="archive">Railway archive '+svg('M4 12h16m-6-6 6 6-6 6')+'</button>'+
     (!railwayView()?'<button class="link" data-act="railInvestments">Railway changes</button>':'')+'</div></div>';
   const items=c?relation(c)+'<div class="section"><h3>Works in this project</h3>'+shown.map(p=>'<button class="projectRow" data-id="'+p.id+'">'+esc(p.name)+'<small>'+stageSummary(p)+'</small></button>').join('')+'</div>':'';
@@ -1103,15 +1103,22 @@ function panelControls(root,c,regs,cs,ctry,sc,nPlaced,choices,keyHTML,graphic){
  const head='<div class="panel-heading controlHead"><h2>Map filters</h2><button class="link" data-act="countryView">Country profiles '+svg('M4 12h16m-6-6 6 6-6 6')+'</button>'+
  '<button class="mobile icon-button" data-act="done" aria-label="Close filters">'+svg('M6 6l12 12M6 18 18 6')+'</button></div>';
  const limit=s.within?'<div class="scope-note">Within '+countOf(s.within.split(',').length,'selected work')+'<button class="link" data-act="release">Remove limit</button></div>':'';
- const legend='<div class="section totals"><div class="row"><div class="total"><b>'+fmt(shown.length)+'</b> '+(shown.length===1?'work':'works')+'</div><button class="link" data-page="Dataset">View records '+svg('M4 12h16m-6-6 6 6-6 6')+'</button></div>'+
- '<div class="locationSum">'+fmt(nPlaced)+' mapped'+(shown.length>nPlaced?' · '+fmt(shown.length-nPlaced)+' without a location':'')+'</div>'+note+layerNote(shown)+
- (shown.length?help+graphic:'')+'<div class="keys '+(s.view!=='type'&&!railwayView()?'long ':'')+(choices.length>7?'many':'')+'">'+keyHTML+'</div>'+
- (role()&&!reviewView()?'<p class="hint">Shared roles can appear in more than one count.</p>':'')+'</div>';
- root.innerHTML=head+'<div class="scroll controlScroll">'+typePicker('panel')+limit+geography+lists+projectField+
+ const byType=s.view==='type';
+ const summary='<div class="row"><div class="total"><b>'+fmt(shown.length)+'</b> '+(shown.length===1?'work':'works')+'</div><button class="link" data-page="Dataset">View records '+svg('M4 12h16m-6-6 6 6-6 6')+'</button></div>'+
+ '<div class="locationSum">'+fmt(nPlaced)+' mapped'+(shown.length>nPlaced?' · '+fmt(shown.length-nPlaced)+' without a location':'')+'</div>'+note+layerNote(shown);
+ const keys='<div class="keys '+(!byType&&!railwayView()?'long ':'')+(choices.length>7?'many':'')+'"'+
+   (byType?' role="group" aria-label="Filter by infrastructure type"':'')+'>'+keyHTML+'</div>';
+ const fields=geography+lists+projectField+
  (c?projectGroups(c)+sectionControls(c):'')+
  '<div class="inline">'+stagesField+workField+'</div>'+
  (railwayView()?field('Rail works','railTag',[['','All rail works'],...railTags().map(x=>[x,x])]):'')+
- '<div class="section colourOptions">'+field('Colour by','view',Object.entries(views),'view')+roles+'</div>'+legend+panelActions(c)+'</div>'+
+ '<div class="section colourOptions">'+field('Colour by','view',Object.entries(views),'view')+roles+'</div>';
+ const legend=byType?
+  '<div class="typeGrid">'+graphic+keys+'</div><div class="section totals">'+summary+'</div>':
+  '<div class="section totals">'+summary+(shown.length?help:'')+keys+
+    (role()&&!reviewView()?'<p class="hint">Shared roles can appear in more than one count.</p>':'')+'</div>';
+ root.innerHTML=head+'<div class="scroll controlScroll'+(byType?' byType':'')+'">'+typePicker('panel')+
+   (byType?legend+limit+fields:limit+fields+legend)+panelActions(c)+'</div>'+
  '<div class="foot mapFoot"><button data-act="fit">Fit to results</button><button data-act="save">Copy map link</button><button class="mobile primary" data-act="done">Show map</button></div>';
  for(const el of root.querySelectorAll('select[data-field]')){
   const k=el.dataset.field;
@@ -1142,6 +1149,13 @@ function bind(){
   if(container&&container.offsetWidth){
    const replacement=container.querySelector('[data-field="'+k+'"]');
    replacement?.focus({preventScroll:true});
+   // Keep the control in reach when a shorter list of types changes the panel height.
+   if(replacement&&container.id==='panel'&&container.querySelector('.byType')&&k!=='type'){
+    const box=container.querySelector('.controlScroll'), bounds=box.getBoundingClientRect();
+    const rect=replacement.getBoundingClientRect();
+    if(rect.top<bounds.top+3)box.scrollTop+=rect.top-bounds.top-6;
+    else if(rect.bottom>bounds.bottom-3)box.scrollTop+=rect.bottom-bounds.bottom+6;
+   }
   }
  });
  document.addEventListener('click',e=>{
@@ -1176,7 +1190,16 @@ function bind(){
   if(d.region){change('region',d.region);return}
   if(d.route){routeOpen(Number(d.route));return}
   if(d.year){stop();s.year=Number(d.year);selected='';spot=[];update();return}
-  if(d.key){const k=legendField();change(k,s[k]===d.key?'':d.key);return}
+  if(d.key){
+   const k=legendField();
+   change(k,s[k]===d.key?'':d.key);
+   if(k==='type'&&e.detail===0){
+    const target=[...$('panel').querySelectorAll('[data-key]')].find(el=>el.dataset.key===d.key);
+    target?.focus({preventScroll:true});
+    target?.scrollIntoView({block:'nearest'});
+   }
+   return
+  }
   if(d.id){openProject(d.id,panelKey==='year'||!!b.closest('#matches,#rows,#page'));return}
   if(d.role){
    if(d.party&&page==='Analysis'){mapBar(d.role,d.party);return}

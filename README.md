@@ -18,7 +18,7 @@ The original screen covered all 256 entries in the Council’s consolidated 2026
 
 ## Using the map
 
-- Choose **All infrastructure types** at the top of Map filters or above the timeline on a phone. Choose one of 18 types, then narrow the results by geography, project or stage. The × beside the selected type removes just that filter.
+- Select any of the 18 infrastructure types at the top of **Map filters**. Choose another icon to switch, or select the same one again to show all types. Counts reflect the other filters in effect. The **All infrastructure types** menu also appears above the timeline on a phone. The × beside the selected type removes just that filter.
 - **Colour by** changes how the results are drawn. **Coverage** selects the project list, including the optional layer of wider EU support.
 - **Clear filters & reset map** in the lower-right corner of the map returns to the Global Gateway world view, clears selections and restores the 2021–2026 timeline. On small screens the same button reads **Reset map**.
 - **Country profiles** compares projects and works. Select a bar to see its records. **Analysis** follows your map selection and lets you count distinct projects per participant. **Data** exports the current selection as CSV.
