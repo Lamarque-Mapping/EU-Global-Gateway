@@ -580,3 +580,179 @@ select{appearance:none;min-width:0;background:#fff url("data:image/svg+xml,%3Csv
 #panel .scroll .hint{overflow-wrap:anywhere}
 #page .section-choices{max-height:58vh;overflow:auto}
 @media(max-width:760px){#countrySheet{padding:14px 15px}.countryCols{grid-template-columns:1fr;gap:5px}#countrySheet .statrow{grid-template-columns:repeat(2,1fr)}.countryTitle select{width:64%;font-size:17px}#page .analysis-tools .scope{flex-wrap:wrap}#page .analysis-tools .scope button{min-width:0}.countryTitle button{white-space:nowrap}#countrySheet .countryTitle button{font-size:14px}}
+
+/* Public atlas navigation and filter controls */
+.masthead{gap:clamp(12px,1.5vw,25px)}
+.masthead .brand{display:flex;flex-direction:column;align-items:flex-start;gap:0;line-height:1.16}
+.masthead .brand .brand-meta{display:block;font-size:12px;margin:3px 0 0;padding:0;border:0;color:#526960}
+.masthead nav{width:auto;grid-template-columns:repeat(4,max-content);gap:4px}
+.masthead nav button{padding-inline:13px;font-size:14px}
+.masthead #resetMap{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;min-height:39px;background:#215b50;border:1px solid #215b50;color:white;font-size:14px;font-weight:600;line-height:1.2}
+#resetMap svg{width:17px;height:17px;flex-shrink:0}
+.masthead #resetMap:hover{background:#16463e}
+#resetMap:active{transform:translateY(1px)}
+#resetMap .shortReset{display:none}
+.controlHead button svg,.controlScroll .row .link svg{width:15px;height:15px;margin-left:4px;vertical-align:-3px}
+#panel .controlHead{padding:14px 16px 11px}
+#panel .controlHead .link{min-height:28px}
+#panel .controlHead .icon-button{width:33px;height:33px;min-height:33px;padding:5px}
+#panel .controlHead .icon-button svg{width:19px;height:19px;margin:0}
+#panel .controlScroll{padding-bottom:18px}
+.controlScroll .field>span{flex-basis:70px;font-size:13px;font-weight:500}
+.controlScroll .inline{gap:8px}
+.controlScroll .colourOptions .field:first-child{margin-top:0}
+.controlScroll .view select{background-color:white;color:var(--text);font-weight:500}
+.controlScroll .field select.applied,.controlScroll .inline select.applied{color:var(--ink);font-weight:600;background-color:#eef6f2;border-color:#79a196}
+.controlScroll .geoPair select{width:45%}
+.typePicker{position:relative;display:flex;align-items:center;gap:5px;flex:none;min-width:0}
+.typePicker>select{display:block;flex:1;min-width:0;width:100%;padding-left:39px;padding-right:28px;min-height:42px;font-size:15px;font-weight:600;color:#1c5147;background-color:#eef6f2;border-color:#8fb4a9;border-radius:8px}
+.typePicker>select:hover,.typePicker.chosen>select{border-color:#277466;background-color:#e4f2ec}
+.typePicker .filterIcon{position:absolute;left:11px;width:19px;display:grid;place-items:center;pointer-events:none;color:#256a5b}
+.typePicker .filterIcon svg,.typePicker .filterIcon .swatch{width:19px;height:19px}
+.typePicker .removeType,#stage #pocket .typePicker button{display:grid;place-items:center;min-height:40px;width:38px;flex:none;padding:0;color:#24564e;border:1px solid #c1d5cc;border-radius:7px;background:white}
+.typePicker .removeType:hover{background:#f1f5f2}
+.typePicker .removeType svg{width:17px;height:17px}
+#panel .totals{padding-top:11px}
+.totals .row{align-items:baseline}
+.totals .locationSum{font-size:13px;margin:2px 0 0}
+#panel .legendHelp{color:#4a645c;font-size:13px;line-height:1.28;margin:6px 0 8px}
+#panel .emptyNote{font-size:14px;background:#f3f6f3;padding:10px 12px;border-radius:7px;margin:8px 0}
+#panel .emptyNote button{display:block;margin-top:3px}
+#panel .layers h3{margin:0 0 8px;font-size:14px}
+.layerOptions{display:flex;align-items:center;flex-wrap:wrap;gap:7px 14px}
+.layerOptions .check{font-size:13px}
+#panel .keys:not(.long){max-height:none;overflow:visible}
+#panel .keys .key{min-height:30px}
+#panel .mapFoot{padding:10px 15px}
+.map-status .layerFlag,.map-status .typeFlag{font-size:12.5px;line-height:1.25;color:#1c5349;font-weight:600;margin-top:3px}
+.map-status .layerFlag.amber{color:#944800}
+.action.recordsTools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.recordsTools .typePicker{flex:0 1 270px;max-width:100%}
+.recordsTools #dq{flex:1 1 205px;max-width:390px}
+.recordsTools #dc{font-size:14px}
+@media(min-width:761px) and (max-width:1100px){
+  .masthead #resetMap{font-size:13px;padding:7px 10px}
+  .masthead nav button{padding-inline:8px;font-size:13px}
+  .masthead nav{width:auto}
+}
+@media(max-width:980px){
+  #resetMap .shortReset{display:inline}
+  #resetMap .wideReset{display:none}
+}
+@media(min-width:761px) and (max-width:890px){
+ .masthead{gap:8px}.masthead nav button{padding-inline:6px}.masthead .brand h1{font-size:17px}.masthead .brand .brand-meta{font-size:11px}.header-search{min-width:100px}
+}
+@media(max-width:760px){
+ .masthead{display:grid;grid-template-rows:45px 39px;grid-template-columns:minmax(0,1fr) minmax(90px,110px);padding:2px 10px 5px;gap:0 8px}
+ .masthead nav{grid-column:1;grid-row:2;display:grid;grid-template-columns:.73fr 1.15fr 1.11fr .77fr;gap:1px;width:100%}
+ .masthead nav button{padding-inline:2px;font-size:13px;min-height:36px}
+ .masthead #resetMap{grid-column:2;grid-row:2;min-height:36px;font-size:13px;padding:5px 8px;gap:6px;width:100%}
+ .masthead .brand .brand-meta{display:block!important;font-size:10.5px;margin-top:1px}
+ .masthead .brand h1{font-size:17px}
+ .map-status{max-width:calc(100% - 151px);padding:7px 9px}
+ .map-status .layerFlag,.map-status .typeFlag{font-size:11.5px}
+ #stage:not(.open):not(.has-group):not(.historical) #pocket:not(:empty){
+  display:block;position:absolute;z-index:405;left:50%;right:auto;transform:translateX(-50%);width:min(415px,calc(100% - 18px));bottom:calc(99px + env(safe-area-inset-bottom,0px));border-radius:11px;overflow:visible;box-shadow:0 2px 8px #17382e1c;padding:0;background:#fff
+ }
+ #stage #pocket .typePicker select{border:1px solid #e1ece6;font-size:16px;background-color:white;min-height:44px}
+ #stage #pocket .chosen select{border-color:#408f80;background-color:#eef8f3}
+ #stage #pocket .typePicker button{min-height:44px}
+ #stage #filters{font-size:13px;padding:8px 10px}
+ #panel .controlScroll select{font-size:16px;min-height:41px}
+ #panel .controlHead{padding:10px 14px 8px}
+ #panel .controlHead h2{font-size:18px}
+ #panel .keys .key{min-height:40px}
+ #panel .mapFoot{gap:6px;padding:9px 11px}
+ #panel .mapFoot button{font-size:13px;padding:5px 4px;min-height:40px}
+ #time{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+ .attribution{bottom:calc(2px + env(safe-area-inset-bottom,0px))}
+ .recordsTools .typePicker,.recordsTools #dq{flex-basis:100%;max-width:100%}
+}
+@media(max-width:375px){
+ .masthead{padding-inline:7px;grid-template-columns:minmax(0,1fr) 91px;column-gap:5px}
+ .masthead nav button{font-size:12.5px}
+ .masthead #resetMap{font-size:12.5px;padding:5px 3px;gap:4px}
+ .map-status{padding:6px;max-width:calc(100% - 141px)}
+ #panel .controlHead .link{font-size:12px}
+ .map-status span{font-size:11px}
+ #panel .controlScroll .field>span{flex-basis:62px}
+}
+@media(max-width:760px) and (max-height:530px) and (orientation:landscape){
+ .masthead{display:flex;padding:4px 10px;gap:9px}
+ .masthead nav{max-width:310px;margin-left:auto}
+ .masthead #resetMap{width:auto}
+ .masthead .brand .brand-meta{display:none!important}
+ .map-status{display:block;max-width:calc(100% - 160px);top:7px}
+ #stage:not(.open):not(.has-group):not(.historical) #pocket:not(:empty){bottom:65px;left:auto;right:9px;transform:none;width:230px}
+ #stage #pocket .typePicker select{min-height:36px;font-size:14px}
+ #time{bottom:12px;height:48px}
+ .attribution{font-size:10px;bottom:0}
+ .masthead .brand h1{font-size:15px}
+}
+
+/* Provide the same public contact and reset controls in every view. */
+#contactLink{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:7px;min-height:38px;padding:7px 12px;color:#20564b;background:white;font-size:14px;font-weight:600;line-height:1;text-decoration:none;border:1px solid #afc8c0;border-radius:7px}
+#contactLink:hover{background:#edf5f2;border-color:#528577}
+#contactLink svg{width:17px;height:17px;flex-shrink:0}
+#contactLink:focus-visible{outline-offset:2px}
+#panel .controlScroll .keys.many:not(.long){max-height:none;overflow:visible}
+#panel .controlScroll .keys:not(.long){margin-block:2px}
+#panel .controlScroll .section{margin-top:11px;padding-top:10px}
+#panel .controlScroll .colourOptions .field{margin-top:0}
+#panel .controlScroll .colourOptions .field+.field{margin-top:8px}
+#panel .controlHead{padding-block:11px 9px}
+#panel .controlScroll .keys:not(.long) button{padding-block:3px}
+#panel .controlScroll .locationSum{line-height:1.2}
+@media(min-width:761px) and (max-height:925px){
+ #panel .controlScroll .keys:not(.long) button{min-height:28px}
+ #panel .controlScroll .section{margin-top:9px;padding-top:9px}
+}
+@media(max-width:1100px){
+ .fullBrand{display:none}
+ #contactLink{padding:5px 8px;gap:5px;font-size:13px}
+}
+@media(min-width:761px) and (max-width:855px){
+ .masthead{padding-inline:10px;gap:8px}
+ .masthead .header-search{min-width:100px}
+ .masthead nav button{padding-inline:5px}
+ .masthead nav{gap:2px}
+ .masthead .brand h1{font-size:16px}
+ .masthead .brand .brand-meta{font-size:10.5px}
+ .masthead #contactLink{padding-inline:6px}
+}
+@media(max-width:760px) and (min-height:531px), (max-width:760px) and (orientation:portrait){
+ .masthead{grid-template-columns:1fr max-content minmax(100px,28%);column-gap:7px}
+ .masthead #contactLink{grid-column:2;grid-row:1;min-height:36px;font-size:13px;gap:5px;padding:5px 8px}
+ .masthead .header-search{grid-column:3;grid-row:1}
+ .masthead nav{grid-column:1/3}
+ .masthead #resetMap{grid-column:3}
+ .masthead .brand .brand-meta{display:block!important}
+ .masthead .brand .brand-meta .credit{display:inline!important}
+ .masthead .brand .brand-meta .fullBrand{display:none!important}
+ .masthead .header-search input{padding:5px 0}
+ .masthead .header-search{padding-left:6px;gap:3px;min-width:0}
+}
+@media(max-width:380px){
+ .masthead{column-gap:5px}
+ .masthead .brand .brand-meta{font-size:10px}
+ .masthead #contactLink{padding-inline:6px}
+}
+@media(max-width:357px){
+ .masthead .brand .brand-meta .credit{display:none!important}
+ .masthead .brand h1{font-size:15px}
+ .masthead .brand .brand-meta{text-transform:none;font-size:11px}
+ .masthead #contactLink{font-size:12px;padding-inline:5px}
+ #contactLink svg{display:none}
+ .masthead .brand .brand-meta::before{content:"Independent atlas"}
+}
+@media(max-width:760px) and (max-height:530px) and (orientation:landscape){
+ .masthead{gap:6px}
+ .masthead nav button{padding-inline:1px}
+ .masthead .brand h1{font-size:14px}
+ .masthead #contactLink{padding-inline:6px}
+ .masthead #contactLink svg{display:none}
+}
+@media(max-width:570px) and (max-height:530px) and (orientation:landscape){
+ .masthead .brand{display:none}
+}
+

@@ -1,21 +1,27 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Explore physical investments under the EU Global Gateway strategy worldwide. Check the evidence by project, site, financier, contractor and year.">
+<meta name="description" content="Independent map of EU Global Gateway infrastructure worldwide, by Hugh Lamarque. Check the evidence by project, site, financier, contractor and year.">
 <title>EU Global Gateway · 2021–2026</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23244e46'/%3E%3Cpath stroke='white' stroke-width='3' fill='none' d='M7 25l5-12 9 6 4-13'/%3E%3C/svg%3E">
 <link rel="preload" href="vendor/AtlasSans.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css">
 <script defer src="vendor/leaflet.js"></script><script defer src="app.js"></script></head>
 <body><header class="masthead">
-<div class="brand"><h1>EU Global Gateway</h1><span>2021–2026</span><span class="brand-meta">Infrastructure atlas</span></div>
+<div class="brand"><h1>EU Global Gateway</h1><span class="brand-meta"><span class="credit">Independent <span class="fullBrand">infrastructure </span>atlas by Hugh Lamarque</span></span></div>
+<a id="contactLink" href="mailto:hugh.lamarque@gmail.com?subject=EU%20Global%20Gateway%20Atlas" title="Email Hugh Lamarque" aria-label="Contact Hugh Lamarque by email">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+Contact</a>
 <div class="header-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5 18 18"/></svg><input id="search" type="search" placeholder="Search projects or locations" autocomplete="off" aria-label="Search projects, countries and organisations"><div id="matches" hidden></div></div>
-<div class="header-credit">Mapping by Hugh Lamarque</div>
-<nav aria-label="Views"><button data-page="Map" class="active">Map</button><button data-page="Overview">Overview</button><button data-page="Analysis">Analysis</button><button data-page="Dataset">Dataset</button></nav>
+
+<nav aria-label="Views"><button data-page="Map" class="active">Map</button><button data-page="Overview">Projects</button><button data-page="Analysis">Analysis</button><button data-page="Dataset">Data</button></nav>
+<button id="resetMap" type="button" data-act="reset" title="Clear filters and return to the full Global Gateway map" aria-label="Clear filters and reset map">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.7 8"/></svg>
+<span class="wideReset">Clear filters &amp; reset map</span><span class="shortReset">Reset map</span></button>
 </header>
 <main id="stage" class="map-page">
 <div id="map" aria-label="Interactive map of EU Global Gateway"></div>
-<div id="status" class="map-status">Loading investments…</div>
-<button id="filters" class="mobile primary">Filters</button>
+<div id="status" class="map-status" aria-live="polite" aria-atomic="true">Loading investments…</div>
+<button id="filters" class="mobile primary" aria-controls="panel">Filters</button>
 <div id="pocket"></div>
 <div id="groupStrip" role="group" aria-label="Selected investments" hidden><button class="primary" data-act="members" id="stripList">View investments</button><button class="link" data-act="near">Fit group</button><button class="icon-button" aria-label="Close group" data-act="back">×</button></div><aside id="panel" class="sidebar" aria-label="Map controls"></aside>
 <div id="railShelf" hidden><span>Historical alignments · Service unverified</span><button class="quiet" data-act="exitRail">Exit archive</button><button class="primary" data-act="railInvestments">Explore railway change</button></div>

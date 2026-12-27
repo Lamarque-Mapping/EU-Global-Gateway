@@ -16,7 +16,14 @@ The original screen covered all 256 entries in the Council’s consolidated 2026
 
 [Other EU support](https://lamarque-mapping.github.io/EU-Global-Gateway/#scope=EU+support+%C2%B7+GG+unconfirmed) retains associated investments with documented EU finance or backing whose Global Gateway status is uncertain. This is a small comparison layer. Use [Both layers](https://lamarque-mapping.github.io/EU-Global-Gateway/#scope=Both) to see them outlined in amber alongside Global Gateway projects.
 
-Use **Country profiles** to compare project and work counts and select a bar to see the records. **Map by** includes location quality, project list and financing evidence. **Analysis** can count distinct projects per participant. **Dataset** exports the current selection as CSV. At closer zoom levels the Regions switch shows simplified Natural Earth first-order administrative boundaries.
+## Using the map
+
+- Choose **All infrastructure types** at the top of Map filters or above the timeline on a phone. Choose one of 18 types, then narrow the results by geography, project or stage. The × beside the selected type removes just that filter.
+- **Colour by** changes how the results are drawn. **Coverage** selects the project list, including the optional layer of wider EU support.
+- **Clear filters & reset map** returns to the Global Gateway world view, clears selections and restores the 2021–2026 timeline. On small screens the same button reads **Reset map**.
+- **Country profiles** compares projects and works. Select a bar to see its records. **Analysis** follows your map selection and lets you count distinct projects per participant. **Data** exports the current selection as CSV.
+- Under **Map layers**, regional borders show simplified Natural Earth first-order administrative boundaries when zoomed in. Base transport networks are references.
+- [Contact Hugh Lamarque](mailto:hugh.lamarque@gmail.com?subject=EU%20Global%20Gateway%20Atlas) with corrections or enquiries. A project name or a shared map link helps identify the record.
 
 ## Why the totals changed
 
