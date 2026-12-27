@@ -4,8 +4,8 @@
 <title>EU Global Gateway · 2021–2026</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23244e46'/%3E%3Cpath stroke='white' stroke-width='3' fill='none' d='M7 25l5-12 9 6 4-13'/%3E%3C/svg%3E">
 <link rel="preload" href="vendor/AtlasSans.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css?v=5b4cedb5ce">
-<script defer src="vendor/leaflet.js"></script><script defer src="app.js?v=7c85230985"></script></head>
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css?v=1cba35a8d4">
+<script defer src="vendor/leaflet.js"></script><script defer src="app.js?v=9fe61bdfdd"></script></head>
 <body><header class="masthead">
 <div class="brand"><h1>EU Global Gateway</h1><span class="edition">2021–2026</span><span class="atlas-title">Infrastructure atlas</span><span class="brand-meta">Mapping by Hugh Lamarque</span></div>
 <div class="header-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5 18 18"/></svg><input id="search" type="search" placeholder="Search projects or locations" autocomplete="off" aria-label="Search projects, countries and organisations"><div id="matches" hidden></div></div>
@@ -24,12 +24,12 @@
 <section id="time" aria-label="Investment timeline"><button id="play" class="primary" aria-label="Play timeline"></button>
 <div class="time-copy"><b id="yearLabel">2021–2026</b><button class="link" id="period" title="Switch between cumulative and single year">Through year</button></div>
 <div class="track"><div id="hist"></div><div id="ticks"></div><input id="slider" aria-label="Year" type="range" min="2021" max="2026" step="1" value="2026"><div id="years"></div></div>
-<div class="endtime"><span id="milestones"></span><button id="today" title="Show the full period" class="link">All years</button></div></section>
+<div class="endtime"><button id="milestones" aria-haspopup="dialog" type="button"></button><button id="today" title="Show the full period" class="link">All years</button></div></section>
 <div class="attribution"><button class="link" data-page="Methods">Sources &amp; method</button><span>Natural Earth · <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a></span></div>
 </main>
 <main id="page" hidden></main>
 <button id="resetMap" type="button" data-act="reset" title="Clear filters and return to the full Global Gateway map" aria-label="Clear filters and reset map">
 <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.7 8"/></svg>
 <span class="wideReset">Clear filters &amp; reset map</span><span class="shortReset">Reset map</span></button>
-<div id="toast" role="status" hidden></div>
+<dialog id="timeKey" aria-label="Timeline evidence"></dialog><div id="toast" role="status" hidden></div>
 </body></html>

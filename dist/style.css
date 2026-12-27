@@ -849,3 +849,62 @@ select{appearance:none;min-width:0;background:#fff url("data:image/svg+xml,%3Csv
  #panel .byType .typeGrid .keys{column-gap:5px}
 }
 
+
+/* One unit across the legended counts and the map. */
+#panel .units{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;margin-top:8px;gap:3px;padding:3px;border-radius:9px;background:#edf2f0}
+#panel .units button{display:flex;align-items:baseline;justify-content:center;gap:6px;min-height:33px;padding:5px 3px;border:0;border-radius:6px;font-size:14px;color:#425f58;font-weight:550;background:transparent}
+#panel .units b{font-size:18px;line-height:1.2;color:inherit;margin:0;font-variant-numeric:tabular-nums}
+#panel .units button:hover{background:#dce9e5}
+#panel .units button[aria-pressed=true]{color:white;background:#225e53;box-shadow:0 1px 3px #21483d25}
+#panel .controlScroll .mapNumbers{align-items:center;gap:4px;flex-wrap:wrap;margin:0 0 4px}
+#panel .controlScroll .mapNumbers .locationSum{margin:0;color:#315b52;font-size:13px;font-weight:550}
+#panel .mapNumbers .link{min-height:27px;font-size:13px}
+#panel .unitNote{margin:3px 0 8px;color:#516960;font-size:13px;line-height:1.3}
+@media(min-width:761px) and (max-height:820px){
+ #panel .units{margin-top:5px;padding:2px}
+ #panel .units button{min-height:29px;font-size:13px;padding:4px}
+ #panel .units b{font-size:16px}
+}
+@media(max-width:760px){#panel .units button{min-height:39px;align-items:center}}
+@media(max-width:1015px){#panel .mapNumbers .link svg{display:none}}
+
+.scopeTools,.picks{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.scopeTools button,.picks button{font-size:14px;padding:6px 11px;font-weight:550;color:#235d53}
+.scopeTools button[aria-pressed=true]{background:#225e53;color:#fff;border-color:#225e53}
+.scopeTools span,.profileContext{font-size:14px;color:#466960;margin:0 6px}
+.profileContext{margin:8px 0 15px;padding:10px;background:#edf4f1;border-radius:6px}
+.picks button{font-size:13px;border-color:#9cbbb2;padding:4px 8px;min-height:29px;background:#eef6f2;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media(max-width:760px){.scopeTools button{font-size:13px;padding:6px;min-height:39px}.scopeTools span{width:100%;margin:4px 0}.picks button{min-height:36px}}
+
+.geoHint{margin:6px 0 2px;padding-top:5px;border-top:1px solid #d5e0dc;font-size:12px;line-height:1.35;color:#41675d;white-space:normal;max-width:245px}
+#panel .controlScroll .colourOptions .field+.field{margin-top:5px}
+
+#milestones{display:flex;align-items:center;gap:6px;min-height:28px;padding:4px 7px;font-size:13px;font-weight:570;color:#22594e;background:#f2f7f5;border:1px solid #d6e5df;white-space:nowrap}
+#milestones:hover,#milestones.applied{background:#dcece6;border-color:#76a694}
+#milestones svg{width:16px;height:16px}
+#timeKey{width:min(94vw,480px);max-height:90dvh;overflow:auto;padding:21px;border-radius:16px;border:1px solid var(--line);color:var(--text);box-shadow:0 12px 50px #17372d24}
+#timeKey::backdrop{background:#15302c66}
+#timeKey .countryHead button{border:0;font-size:23px}
+#timeKey h2{color:var(--ink);font-size:21px}
+#timeKey p{font-size:14px;line-height:1.4;margin:10px 0}
+.kindRow{width:100%;margin-top:5px;text-align:left;padding:9px 12px}
+.kindRow[aria-pressed=true]{background:#e8f4ef;border-color:#85b4a1}
+.kindRow span{display:flex;justify-content:space-between;color:var(--ink);font-size:15px}
+.kindRow small{display:block;color:#4b625d;line-height:1.35;margin-top:3px;font-size:13px}
+@media(max-width:1090px){
+ #time .endtime{display:flex;align-items:center}
+ #milestones{padding:5px;min-height:34px;width:34px;justify-content:center}
+ #milestones svg{width:18px;height:18px}
+ #time #today,#milestones span{display:none}
+}
+@media(max-width:390px){#time{padding-inline:7px;gap:6px}.track{margin-inline:8px 10px}#years button{font-size:10px}}
+
+
+.fundCard,.financeSummary{font-size:14px;line-height:1.4;padding:10px 12px;border:1px solid #d6e5df;background:#f3f8f6;border-radius:9px;color:#23483f;margin:10px 0}
+.fundCard span{margin-left:7px;color:#47675e;font-size:13px}
+.fundCard div{margin-top:5px;font-size:13px}
+.financeSummary{display:flex;flex-wrap:wrap;gap:6px 21px;padding:13px 15px}
+.financeSummary small{width:100%;font-size:13px;color:#4b655d}
+
+
+.release li{margin:8px 0;padding-left:4px}.release ol{padding-left:28px}.article #amountCSV{white-space:normal;height:auto;min-height:38px}

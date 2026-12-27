@@ -36,3 +36,48 @@ for (const p of a) {
 ok.equal(new Set(a.filter(p=>p.operatorId).map(p=>p.operatorId)).size,a.filter(p=>p.operatorId).length);
 ok(JSON.parse(read('data/network.json')).admin.length>100);
 console.log(core.length,'Global Gateway works,',core.filter(p=>p.xy.length).length,'mapped,',wider.length,'other EU-backed works');
+
+// Cross-check visible categories, exported evidence and release totals.
+const same = (v, w, id) => ok.equal(v,w,id);
+const unique = rows => new Set(rows.map(p=>p.c[0])).size;
+const reviews = new Map(d.review.filter(x=>x.decision==='Included').map(x=>[x.id,x]));
+for(const c of profiles.values()){
+ const rows=a.filter(x=>x.c[0]===c.i),review=reviews.get(c.code);
+ ok(rows.length && review,c.code);
+ same(review.investments,rows.length,c.code);
+ same(review.located,rows.filter(x=>x.xy.length).length,c.code);
+ same(c.secs.length,rows.length,c.code);
+ ok.equal(new Set(c.secs.map(x=>x[0])).size,rows.length,c.code);
+}
+for(const p of a){
+ same(p.c.length,1,p.id);
+ same(p.precision,p.xy.length>1?'Route':p.xy.length?'Place':'Unmapped',p.id);
+ if(p.xy.length===1)ok(['Site reference','Locality or area'].includes(p.tier),p.id);
+ else same(p.tier,p.xy.length?'Route':'Unplaced',p.id);
+ ok(['','Programme','Works'].includes(p.supportScope),p.id);
+ same(p.supportScope==='',p.support==='Unconfirmed',p.id);
+ if(p.cuts)same(p.cuts.reduce((x,y)=>x+y,0),p.xy.length,p.id);
+ for(const [year,stage,summary,link,kind] of p.events){
+   ok(Number.isInteger(year)&&year>=2021&&year<=2026&&stage&&summary&&/^https?:/.test(link),p.id);
+   ok(['milestone','observation','review','list'].includes(kind),p.id);
+ }
+}
+same(new Set(core.map(p=>p.type)).size,18);
+same(d.statements.length-1,d.corridors.concat(a).reduce((n,c)=>n+c.money.length,0));
+same(new Set(d.statements.slice(1).map(s=>s[0])).size,d.statements.length-1);
+for(const key of ['scope','currency','date_or_period_as_reported','source_urls']){
+ const j=d.statements[0].indexOf(key);
+ ok(j>=0 && d.statements.slice(1).every(s=>s[j]),key);
+}
+const last=Object.fromEntries(d.updates[0].map((k,i)=>[k,d.updates.at(-1)[i]]));
+const mapped=core.filter(p=>p.xy.length);
+same(last.works,core.length);same(last.projects,unique(core));same(last.mapped,mapped.length);
+same(last.represented,unique(mapped));same(last.unplaced,core.length-mapped.length);
+same(last.sites+last.localities+last.routes,mapped.length);
+same(last.unconfirmed,core.filter(p=>p.support==='Unconfirmed').length);
+for(const file of ['app.js','style.css','data/investments.json','data/reference.json']){
+ const hash=require('node:crypto').createHash('sha256').update(read(file)).digest('hex').slice(0,10);
+ ok(read(file.startsWith('data/')?'app.js':'index.html').includes(file+'?v='+hash),file);
+}
+console.log('Verified profiles, location tiers, timeline evidence, financial register and release totals.');
+
