@@ -14,7 +14,7 @@ for (const p of a) {
  ok(p.sources.every(r=>/^https?:/.test(r[1])));
  ok(p.xy.every(([x,y])=>Math.abs(x)<=180&&Math.abs(y)<=85));
 }
-for(const m of read('index.html').matchAll(/(?:href|src)="((?:vendor\/)?[^":]+)"/g)) ok(fs.existsSync('dist/'+m[1]));
+for(const m of read('index.html').matchAll(/(?:href|src)="((?:vendor\/)?[^":]+)"/g)) ok(fs.existsSync('dist/'+m[1].split(/[?#]/)[0]));
 ok(JSON.parse(read('assets/world.json')).countries.features.length>100);
 ok(JSON.parse(read('data/network.json')).railroads.length>10);
 console.log(parents.size,'projects',a.length,'investments',a.filter(x=>x.xy.length).length,'mapped');
