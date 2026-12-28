@@ -1034,3 +1034,55 @@ label.contributor{cursor:pointer}.contributor span{flex:1}
 .site-point:not(.cluster).siteRef:not(.chosen) .inner{outline:1.35px solid #3c6159;outline-offset:1px}
 .loc.cityRef{color:#304f49;font-weight:620}.loc.locality{font-weight:500;color:#526962}
 @media print{#paperPrint .atlasPaper{font-size:11pt}#paperPrint table{font-size:9.6pt}}
+
+/* Selected infrastructure work */
+#panel .recordHead{padding:7px 12px 4px 13px;display:flex;align-items:center;justify-content:space-between}
+#panel .recordHead .link{margin:0;display:inline-flex;align-items:center;padding:0 6px 0 0;gap:3px;min-height:36px;font-size:14px;font-weight:550}
+.recordHead .link svg{width:16px;height:16px}
+#panel .recordHead .icon-button{width:36px;height:36px;min-height:36px;font-size:21px}
+#panel .workRecord{padding:0 17px 5px;line-height:1.42;overscroll-behavior:contain}
+.workRecord .recordIntro{padding:7px 0 10px}
+.workRecord .recordType,.workRecord .recordStatus{display:flex;align-items:center;gap:8px;font-size:14px;color:#516963;line-height:1.35}
+.recordType .swatch{flex:none;width:19px;height:19px}
+#panel .workRecord .sideTitle{font-size:22px;letter-spacing:-.02em;line-height:1.17;margin:7px 0 3px;text-wrap:pretty;outline:none}
+.workRecord .recordPlace{font-size:15px;line-height:1.33;color:#44615c}
+.workRecord .recordStatus{margin-top:11px;font-size:14px;color:#405f56;font-weight:520}
+.workRecord .recordStatus .dot{flex:none;width:9px;height:9px;margin:0}
+.workRecord .routeCaption{font-weight:600;font-size:14px;margin-top:8px}
+#panel .workRecord .recordSummary{margin:8px 0 2px;font-size:15px;line-height:1.4;color:#344a4b;text-wrap:pretty}
+#panel .recordProfile{display:flex;align-items:center;gap:6px;max-width:100%;text-align:left;color:#216b5c;background:none;border:0;border-radius:4px;padding:4px 0;min-height:34px;height:auto;line-height:1.27;font-size:15px;font-weight:600;white-space:normal}
+.recordProfile span{overflow-wrap:anywhere;min-width:0}
+.recordProfile svg{width:16px;height:16px;flex-shrink:0}
+.recordProfile:hover span{text-decoration:underline;text-underline-offset:3px}
+#panel .workRecord .recordRow{border:0;border-top:1px solid #dfe6e3;border-radius:0;padding:0;margin:0}
+#panel .workRecord .recordRow>summary{list-style:none;display:flex;align-items:center;min-height:44px;padding:8px 4px 8px 0;color:#294a44;font-size:15px;font-weight:560;gap:9px;line-height:1.26}
+.workRecord .recordRow>summary::-webkit-details-marker{display:none}
+.workRecord .recordRow>summary::after{content:'';margin:-3px 1px 0 auto;flex:none;width:7px;height:7px;border:solid #547069;border-width:0 1.65px 1.65px 0;transform:rotate(45deg)}
+.workRecord .recordRow[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.workRecord .recordRow>summary small{font-size:13px;font-weight:500;color:#61756e}
+#panel .workRecord .recordRow[open]>summary{color:#126454}
+#panel .workRecord .recordRow>summary:hover{color:#146957;background:#f6faf8}
+.recordBody{font-size:14px;padding:0 0 15px;overflow-wrap:anywhere}
+#panel .workRecord .recordBody h3{font-size:15px;line-height:1.3;margin:13px 0 4px}
+#panel .workRecord .recordBody h3:first-child{margin-top:1px}
+#panel .workRecord .recordBody p{margin:4px 0 8px;line-height:1.43}
+#panel .recordBody .recordMeta{font-size:13px;color:#586e68}
+.workRecord .recordBody button.link{max-width:100%;height:auto;white-space:normal;font-size:14px;line-height:1.35;text-align:left}
+.workRecord .recordBody .sources a{display:block;font-size:14px;padding:7px 0;margin:0;line-height:1.35}
+#panel .recordBody .pair small:empty{display:none}
+#panel .workRecord .recordBody .stageDot{margin:12px 0 0 7px;padding-left:14px}
+#panel .workRecord .recordBody .stageDot strong{margin-left:-20px}
+#panel .recordFoot{padding:10px 16px;gap:10px}
+#panel .recordFoot button{font-size:14px;min-height:40px;height:auto;line-height:1.2}
+@media(max-width:760px){#panel .recordHead .link,#panel .recordHead .icon-button{height:40px}
+ #panel .recordHead{padding-block:3px 1px}
+ #panel .workRecord{padding-inline:16px}
+ #panel .recordFoot button{min-height:42px}
+ .workRecord .recordIntro{padding-block:6px}
+}
+@media(max-height:700px){#panel .workRecord .sideTitle{font-size:20px;margin-top:5px}
+ .workRecord .recordStatus{margin-top:8px}
+ #panel .workRecord .recordSummary{margin:6px 0 1px}
+ #panel .recordFoot{padding-block:7px}
+}
+

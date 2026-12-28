@@ -693,18 +693,122 @@ function panel(){
  panelControls(root,c,regs,cs,ctry,sc,nPlaced,choices,keyHTML,graphic);
 }
 
+// Keep the full source wording and operator codes available in the record.
+function recordText(p){
+ const c=parent(p),wifi=c.i===160,solar=String(p.operatorId||'').startsWith('SESCO-');
+ const text=(p.note||'').trim();
+ const feeder=c.i===243&&text.match(/^.+? · (.+? district)\. The impact assessment identifies an? ([.\d]+) km road link\./);
+ const motorway=text.match(/^WBIF (?:investment|section) .+?\. The (published package|reported design) length is ([.\d]+) km\./);
+ let title=p.name,subtitle='',copy='',projectName=c.name;
+ if(wifi){
+  const [town,place]=p.name.split(' · ');
+  title='Free public Wi-Fi in '+town;
+  subtitle=place;projectName='WiFi4WB';
+  copy=p.basis==='Municipality reference'?'The map shows the municipality. The exact hotspot location is unconfirmed.':
+   p.basis==='Address reference'?'The marker shows the listed address. The transmitter’s position is unconfirmed.':
+   p.tier==='Site reference'?'The marker shows the public space or building. The exact hotspot location is unconfirmed.':
+   'The marker shows the local area. The exact hotspot location is unconfirmed.'
+ }else if(solar){
+  const [site,rating]=p.name.split(' · ');
+  title='Solar power at '+site;
+  subtitle=rating?.includes('kWp')?rating:'';
+  copy=!p.xy.length?'The installation is listed by SESCO. Its location is unconfirmed.':
+   p.tier==='Site reference'?'The marker identifies the facility. The exact panel position is unconfirmed.':
+   'The marker shows the surrounding area. The exact installation site is unconfirmed.'
+ }else if(feeder){
+  title=p.name.replace(/ · P[123]_\w+$/,'');
+  subtitle=feeder[2]+' km road upgrade · '+feeder[1];
+  if(p.tier==='Locality or area')copy='The marker shows a settlement along the road.'
+ }else if(motorway){
+  subtitle=motorway[2]+' km · '+(motorway[1]==='reported design'?'design length':'published section length');
+  if(p.tier==='Locality or area'){
+   const place=text.match(/The reference is ([^.]+)\./);
+   copy=place?'The marker shows '+place[1]+'. The route is not plotted.':'The marker shows a nearby settlement. The route is not plotted.'
+  }
+ }else{
+  // End the preview at a complete sentence. Keep longer notes intact below.
+  const first=text.match(/^.{28,155}?[.!?](?=\s+[A-ZÀ-Ž“0-9]|$)/u);
+  copy=text.length<=155?text:first?.[0]||'';
+  if(!copy&&p.xy.length)copy=p.loc!==title?p.loc:''
+ }
+ if(!p.xy.length&&!solar)copy='No verified map location.'+(!feeder&&p.loc&&p.loc!==p.country&&p.loc!==p.name?' '+p.loc:'');
+ return {title,subtitle,copy,projectName,showNote:!!text&&text!==copy}
+}
+function recordIntro(p,desc=recordText(p)){
+ const c=parent(p),{title,subtitle,copy,projectName}=desc;
+ const basis=isSchematic(p)?'Schematic route':['Design alignment','Indicative route'].includes(p.basis)?p.basis:'';
+ return `<div class="recordIntro">
+  <div class="recordType">${symbol(p.type)}<span>${esc(p.type)} · ${esc(p.country)}</span></div>
+  <h2 class="sideTitle" tabindex="-1">${esc(title)}</h2>
+  ${subtitle?`<div class="recordPlace">${esc(subtitle)}</div>`:''}
+  <div class="recordStatus">${tag(stage(p))}<span>${stageSummary(p)}${s.year<2026?' · through '+s.year:''}</span></div>
+  ${noteEU(p)}
+  ${basis?'<div class="routeCaption">'+basis+'</div>':''}
+  ${copy?`<p class="recordSummary">${esc(copy)}</p>`:''}
+  ${caution(p)?'<div class="issueFlag">'+esc(caution(p))+'</div>':''}
+  <button class="recordProfile" data-profile="${c.i}" title="Project profile" aria-label="Project profile · ${esc(c.name)}"><span>${projectName===title?'Project profile':esc(projectName)}</span>${svg('M6 18 18 6M6 6h12v12')}</button>
+ </div>`
+}
 function details(p){
  const fresh=panelKey!==p.id;panelKey=p.id;
- function people(k){return p[k].map(a=>'<div class="pair"><button class="link" data-person="'+esc(a[0])+'" data-role="'+k+'">'+esc(a[0])+'</button><small>'+esc(uniq(a.slice(1)).join(' · '))+'</small></div>').join('')||'<p class="hint">Unconfirmed in this record</p>'}
- $('panel').innerHTML='<div class="panel-heading"><button data-act="'+(spot.length?'list':'controls')+'" class="link" style="margin-left:0">'+(spot.length?'Back to group':'Map controls')+'</button><button aria-label="Close record" class="icon-button" data-act="back">×</button></div>'+
- '<div class="scroll detail">'+(returnRecord?.id===p.id?'<button class="link" id="backResults" data-backresults="1">← Back to results</button>':'')+'<div class="kicker">'+symbol(p.type)+esc(p.type)+(p.work==='Unclassified'?'':' · '+esc(p.work))+' · '+esc(p.country)+'</div><h2 class="sideTitle">'+esc(p.name)+'</h2><p class="hint">Highest stage through '+s.year+'<br>'+tag(stage(p))+' '+stageSummary(p)+'</p>'+
- p.c.map(n=>'<button class="link" style="text-align:left;display:block" data-route="'+n+'">'+esc(rte(n).name)+'</button><button class="link rail-open" data-profile="'+n+'">Project profile ↗</button>').join('')+'<p class="hint">'+esc(parent(p).designation)+' · '+esc(p.sector)+'</p>'+
- (caution(p)?'<div class="issueFlag">'+esc(caution(p))+'</div>':'')+'<button class="link" data-workhistory="'+p.id+'">Physical progress, procurement &amp; finance</button>'+noteEU(p)+relatedSites(p)+financeScope(p)+railDetail(p)+((p.recent&&p.checks.length)?'<div class="section note11"><h3>'+esc(p.recent==='New in Round 11'?p.recent:p.checks[0][0])+'</h3><p>'+esc(p.checks[0][1])+'</p></div>':'')+'<div class="section"><h3>Full investment history</h3>'+[...p.prior,...p.events].map(eventBody).join('')+'<p class="hint">'+esc(p.id)+'</p></div>'+fundNote(parent(p))+relation(parent(p))+
- '<div class="section"><h3>Financiers</h3>'+people('fund')+'</div><div class="section"><h3>Contractors</h3>'+people('build')+'</div>'+
- '<div class="section"><h3>Reported amounts</h3>'+(p.money.map(a=>'<div class="pair"><b>'+esc(amount(a))+'</b></div>').join('')||'<p class="hint">No verified amount recorded</p>')+(p.money.length>1?'<p class="hint">Figures may overlap. Read each amount separately.</p>':'')+
- '</div>'+p.checks.slice(p.recent?1:0).map(([v,n])=>'<details class="section"><summary>'+esc(v)+'</summary><p>'+esc(n)+'</p></details>').join('')+'<div class="section sources"><h3>Evidence</h3>'+p.sources.map((v,i)=>link([(i+1)+' · '+v[0],v[1]])).join('')+'<p class="hint">Locations and alignments are approximate.</p></div></div><div class="foot"><button data-act="zoom" class="primary" '+(!p.xy.length?'disabled':'')+'>'+(p.xy.length?'Locate on map':'Location unresolved')+'</button><button data-act="save">Copy view link</button></div>';
- const el=$('panel').querySelector('.scroll');el.scrollTop=0;el.style.setProperty('--accent',colour(p.type));if(fresh&&motion())el.animate([{opacity:.1,transform:'translateX(15px)'},{opacity:1,transform:'translateX(0)'}],{duration:245,easing:'cubic-bezier(.15,.65,.25,1)'})
+ const c=parent(p),panel=$('panel'),desc=recordText(p);
+ const state=fresh?null:{scroll:panel.querySelector('.detail')?.scrollTop||0,open:new Set([...panel.querySelectorAll('.recordRow[open]')].map(r=>r.dataset.fold))};
+ function fold(k,title,body,extra=''){
+  return `<details class="recordRow" data-fold="${k}" ${state?.open.has(k)?'open':''}><summary>${title}${extra?'<small>'+esc(extra)+'</small>':''}</summary><div class="recordBody">${body}</div></details>`
+ }
+ function people(k){
+  return p[k].map(a=>`<div class="pair"><button class="link" data-person="${esc(a[0])}" data-role="${k}">${esc(a[0])}</button><small>${esc(uniq(a.slice(1).filter(t=>t!==a[0])).join(' · '))}</small></div>`).join('')||'<p class="hint">Unconfirmed</p>'
+ }
+ const location=`<h3>${esc(p.loc||p.country)}</h3>
+  <p class="recordMeta">${esc(uniq([locationLabel(p),p.basis].filter(Boolean)).join(' · '))}</p>
+  ${desc.showNote?'<p>'+esc(p.note)+'</p>':''}
+  ${relatedSites(p)}
+  <h3>Project</h3><p>${esc(c.name)}</p>
+  <p class="recordMeta">${esc([c.designation,p.sector,p.work==='Unclassified'?'':workNames[p.work]].filter(Boolean).join(' · '))}</p>
+  ${p.group&&c.i!==160?'<p class="recordMeta">'+esc(p.group)+'</p>':''}
+  <button class="link" data-route="${c.i}">View project on map</button>
+  ${c.review?'<p>'+esc(c.review)+'</p>':''}${relation(c)}`;
+ const history=`<button class="link" data-workhistory="${p.id}">Compare progress, procurement and finance</button>
+  ${p.eventScope==='Programme'?'<p class="hint">Programme dates may differ from dates for this work.</p>':''}
+  ${[...p.prior,...p.events].map(eventBody).join('')}`;
+ const finance=`${financeScope(p,true)}
+  <h3>${p.fundScope==='Programme'?'Programme financiers':'Financiers'}</h3>${people('fund')}
+  <h3>${p.buildScope==='Programme'?'Programme contractors':'Contractors'}</h3>${people('build')}
+  ${p.money.length?'<h3>Reported amounts</h3>'+p.money.map(a=>'<div class="pair"><b>'+esc(amount(a))+'</b></div>').join('')+(p.money.length>1?'<p class="hint">Amounts may overlap.</p>':''):!c.money.length&&p.supportScope!=='Programme'?'<p class="hint">No verified amount recorded.</p>':''}
+  ${fundNote(c)}`;
+ const sources=`<p class="recordMeta">${esc(p.id)} · ${esc(p.name)}</p>
+  <div class="sources">${p.sources.map((v,i)=>link([(i+1)+' · '+v[0],v[1]])).join('')}</div>
+  ${p.xy.length?'<p class="recordMeta">Locations and alignments are approximate.</p>':''}
+  ${p.checks.map(([v,n])=>'<div class="checkNote"><h3>'+esc(v)+'</h3><p>'+esc(n)+'</p></div>').join('')}`;
+ const back=spot.length?'Back to group':'Map controls';
+ panel.innerHTML=`<div class="panel-heading recordHead">
+  <button data-act="${spot.length?'list':'controls'}" class="link">${svg('M15 5 8 12l7 7')}${back}</button>
+  <button aria-label="Close record" class="icon-button" data-act="back">×</button></div>
+  <div class="scroll detail workRecord">
+  ${returnRecord?.id===p.id?'<button class="link" id="backResults" data-backresults="1">← Back to results</button>':''}
+  ${recordIntro(p,desc)}
+  ${fold('place','Location &amp; project',location)}
+  ${fold('timeline','History',history)}
+  ${fold('money','Funding &amp; contractors',finance)}
+  ${fold('sources','Sources',sources,p.sources.length)}
+  </div>
+  <div class="foot recordFoot"><button data-act="zoom" class="primary" ${!p.xy.length?'disabled':''}>${p.xy.length?'Locate on map':'Location unresolved'}</button><button data-act="save">Copy view link</button></div>`;
+ const el=panel.querySelector('.workRecord');
+ el.scrollTop=state?.scroll||0;
+ el.style.setProperty('--accent',colour(p.type));
+ for(const row of el.querySelectorAll('.recordRow')){
+  row.addEventListener('toggle',()=>{
+   if(!row.open||state?.open.delete(row.dataset.fold))return;
+   const box=el.getBoundingClientRect(),r=row.getBoundingClientRect();
+   if(r.bottom>box.bottom)el.scrollTop+=Math.min(r.top-box.top,r.bottom-box.bottom)
+  })
+ }
+ if(fresh){
+  if(motion())el.animate([{opacity:.25,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:155,easing:'ease-out'});
+  requestAnimationFrame(()=>{if(el.isConnected&&page==='Map'&&(!mobile()||$('stage').classList.contains('open')))el.querySelector('h2').focus({preventScroll:true})})
+ }
 }
+
 function update(refit=false){
  pacificLayer();
  $('stage').classList.toggle('historical',s.archive);
@@ -2761,7 +2865,7 @@ function bindWorks(rows){
  const redraw=()=>{const q=$('workquery').value,v=$('workbatch').value;const filtered=rows.filter(p=>(!v||p.group===v)&&matches(p,q));$('worklist').innerHTML='<p class="hint">'+Math.min(num,filtered.length)+' of '+filtered.length+' works</p>'+filtered.slice(0,num).map(profileEntry).join('')+(filtered.length>num?'<button class="quiet" id="loadMore">Show 50 more</button>':'');if($('loadMore'))$('loadMore').onclick=()=>{num+=50;redraw()}};
  $('workquery').oninput=$('workbatch').onchange=()=>{num=50;redraw()};redraw()
 }
-function financeScope(p){
+function financeScope(p,compact=false){
  const a=p.fundScope==='Programme',b=p.buildScope==='Programme';
  const shared=p.supportScope==='Programme';
  const kind=p.support==='Unconfirmed'?'Financing unconfirmed':p.support;
@@ -2770,10 +2874,10 @@ function financeScope(p){
   (p.supportScope?'<span>'+esc(shared?'Shared programme':'Individual work')+'</span>':'')+
   (p.financeReview==='Indexed source extract'?'<div>Evidence from an indexed extract. Consult the linked original.</div>':'')+(copy?'<div>'+esc(copy)+'</div>':'')+
   (p.support==='Other finance'?'<div>Other financing is documented. This alone does not establish an EU contribution.</div>':'')+
-  (shared?'<div>The instrument covers a wider programme. No separate share is assigned here.</div>':'')+'</div>'+
-  (p.eventScope==='Programme'?'<p class="hint">The timeline includes programme evidence. Component dates may differ.</p>':'')+
-  (a||b?'<p class="hint">'+(a&&b?'Financier and contractor names':a?'Financier names':'Contractor names')+' refer to the programme.</p>':'')+
-  (p.group?'<p class="hint">'+esc(p.group)+'</p>':'')
+  (shared&&compact?'<div>No separate amount is assigned to this work.</div>':shared?'<div>The instrument covers a wider programme. No separate share is assigned here.</div>':'')+'</div>'+
+  (!compact&&p.eventScope==='Programme'?'<p class="hint">The timeline includes programme evidence. Component dates may differ.</p>':'')+
+  (!compact&&(a||b)?'<p class="hint">'+(a&&b?'Financier and contractor names':a?'Financier names':'Contractor names')+' refer to the programme.</p>':'')+
+  (!compact&&p.group?'<p class="hint">'+esc(p.group)+'</p>':'')
 }
 function supportAnalysis(rows){
  if(!rows.length)return '';
